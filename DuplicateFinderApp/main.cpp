@@ -38,12 +38,14 @@ int main() {
 
     logger.log("Scan finished");
 
+
     uintmax_t totalBytes = 0;
     for (auto& f : files)
         totalBytes += f.size;
 
     tracker.start(files.size(), totalBytes);
 
+   
     std::cout << "\n[HASH]\n";
 
     DuplicateFinder finder;
@@ -55,9 +57,10 @@ int main() {
 
     logger.log("CSV exported");
 
+
     std::cout << "\n\n====================\n";
-    std::cout << "КОЛИЧЕСТВО ФАЙЛОВ: " << files.size() << "\n";
-    std::cout << "РЕЗУЛЬТАТ: result.csv\n";
+    std::cout << "Файлов: " << files.size() << "\n";
+    std::cout << "Результат находится: result.csv\n";
     std::cout << "====================\n";
 
     logger.log("App finished");

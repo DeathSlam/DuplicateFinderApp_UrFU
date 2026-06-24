@@ -22,24 +22,19 @@ void ProgressTracker::update(const std::string& file, uintmax_t size) {
 void ProgressTracker::render() {
     auto now = std::chrono::steady_clock::now();
 
-    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-        now - lastRender
-    ).count();
-
-    if (ms < 120) return;
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now - lastRender).count();
+    if (ms < 100) return;
 
     lastRender = now;
 
     if (totalFiles == 0) return;
 
-    double percent = (double)processedFiles / totalFiles;
+    double percent = (double)processedFiles / (double)totalFiles;
 
     int width = 30;
     int pos = (int)(percent * width);
 
-     
-
-    std::cout << "[";
+    std::cout << "\r[";
 
     for (int i = 0; i < width; i++)
         std::cout << (i < pos ? "█" : "░");
@@ -48,7 +43,8 @@ void ProgressTracker::render() {
         << (int)(percent * 100) << "% "
         << processedFiles << "/" << totalFiles
         << " | " << speedMBps() << " MB/s"
-        << " | " << currentFile.substr(currentFile.find_last_of("\\") + 1);
+        << " | " << currentFile.substr(currentFile.find_last_of("\\") + 1)
+        << "        ";
 
     std::cout.flush();
 }
