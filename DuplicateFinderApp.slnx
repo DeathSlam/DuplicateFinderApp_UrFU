@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DuplicateFinderApp/DuplicateFinderApp.vcxproj" Id="e13c0e6c-66d5-4645-a814-bdf2214ecbff" />
+</Solution>
